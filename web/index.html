@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ai-mcp-server — Model Context Protocol JSON-RPC 2.0 Inspector | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // Category 8 — AI &amp; Agents (Python + Pyodide WASM)</div>
+      <h1>ai-mcp-server</h1>
+      <p class="subtitle">Model Context Protocol (MCP <code>2026-07-28</code> stateless <code>server/discover</code> + <code>2025-11-25</code> <code>initialize</code>) JSON-RPC 2.0 server exposing JSON-Schema validated Tools, URI-templated Resources, and Prompts in Python WebAssembly.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Pyodide Python WASM...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title">
+        <span>MCP JSON-RPC 2.0 Request Builder</span>
+        <span>stdio / POST /mcp</span>
+      </div>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="discover">server/discover (2026)</button>
+        <button type="button" data-preset="tools">tools/list</button>
+        <button type="button" data-preset="call-cap">tools/call (Little's Law)</button>
+        <button type="button" data-preset="call-err">Schema Validation Error</button>
+        <button type="button" data-preset="res">resources/read (ADR)</button>
+        <button type="button" data-preset="prompt">prompts/get</button>
+      </div>
+
+      <div class="field-group">
+        <label for="rpcInput">Outbound JSON-RPC 2.0 Frame</label>
+        <textarea id="rpcInput" style="min-height: 225px;">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "server/discover",
+  "params": {}
+}</textarea>
+      </div>
+
+      <button id="sendBtn" type="button" class="btn-primary">Dispatch JSON-RPC 2.0 to Python MCP Server</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <span>MCP Server JSON-RPC 2.0 Response</span>
+        <span id="rpcBadge">Idle</span>
+      </div>
+
+      <div id="terminalOut" class="terminal-box">Loading CPython WebAssembly runtime (Pyodide)...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/ai-mcp-server">github.com/jmjlabs/ai-mcp-server</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.29.5/full/pyodide.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
