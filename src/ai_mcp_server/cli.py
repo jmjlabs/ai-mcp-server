@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from ai_mcp_server.demo import run_cli_demo
 from ai_mcp_server.server import McpServer
